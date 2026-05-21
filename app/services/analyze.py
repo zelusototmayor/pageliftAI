@@ -993,10 +993,4 @@ def parse_openai_response(content: str, sections: List[Dict[str, Any]]) -> List[
         })
     return fallback_results
 
-async def persist_analysis_output(job_id: int, analyses: List[SectionAnalysis], db: AsyncSession):
-    # Persist JSON to Job.analysis_output
-    data = [asdict(a) for a in analyses]
-    json_str = json.dumps(data)
-    job = await db.get(Job, job_id)
-    job.analysis_output = json_str
-    await db.commit() 
+ 

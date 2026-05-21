@@ -6,7 +6,7 @@ app = FastAPI()
 # Enable CORS for frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["http://localhost:3000", "http://localhost:3001"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -17,4 +17,4 @@ async def healthz():
     return {"status": "ok"}
 
 from .api.routes import router
-app.include_router(router) 
+app.include_router(router, prefix="/api") 

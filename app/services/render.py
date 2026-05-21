@@ -265,28 +265,4 @@ def render_site_with_brand(sections: List[Dict[str, Any]], brand_identity: Dict[
     
     return zip_path
 
-
-async def upload_and_set_output(job_id: int, zip_path: str, db: AsyncSession):
-    minio_endpoint = os.getenv("MINIO_ENDPOINT", "localhost:9000")
-    minio_access_key = os.getenv("MINIO_ACCESS_KEY", "minioadmin")
-    minio_secret_key = os.getenv("MINIO_SECRET_KEY", "minioadmin")
-    minio_bucket = os.getenv("MINIO_BUCKET", "pagelift-assets")
-    
-    # Fix endpoint URL construction - don't add http:// if already present
-    if not minio_endpoint.startswith(('http://', 'https://')):
-        minio_endpoint = f"http://{minio_endpoint}"
-    
-    s3 = boto3.client(
-        "s3",
-        endpoint_url=minio_endpoint,
-        aws_access_key_id=minio_access_key,
-        aws_secret_access_key=minio_secret_key,
-        region_name="us-east-1",
-    )
-    key = f"S3_GENERATED/site_{job_id}.zip"
-    with open(zip_path, 'rb') as f:
-        s3.put_object(Bucket=minio_bucket, Key=key, Body=f)
-    # Set Job.output_zip_url
-    job = await db.get(Job, job_id)
-    job.output_zip_url = key
-    await db.commit() 
+ 

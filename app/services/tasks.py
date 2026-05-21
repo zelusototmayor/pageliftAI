@@ -2,8 +2,8 @@ import os
 from celery import Celery
 from app.services.scrape import scrape_site
 from app.services.parse import parse_html_sections
-from app.services.analyze import analyze_sections, persist_analysis_output
-from app.services.render import render_site_with_brand, upload_and_set_output
+from app.services.analyze import analyze_sections
+from app.services.render import render_site_with_brand
 from app.services.brand_extraction import extract_brand_identity
 from app.models import Project, Job
 from app.config import settings

@@ -13,19 +13,11 @@ class JobStatus(enum.Enum):
     complete = "complete"
     failed = "failed"
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(Integer, primary_key=True)
-    email = Column(String, unique=True, nullable=True)
-    # Add more fields as needed
-
 class Project(Base):
     __tablename__ = "projects"
     id = Column(Integer, primary_key=True)
     name = Column(String, nullable=False)
     url = Column(String, nullable=False)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
-    user = relationship("User", backref="projects")
     jobs = relationship("Job", back_populates="project")
 
 class Job(Base):
